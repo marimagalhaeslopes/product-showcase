@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React from 'react';
 import { listPokemons, type PokemonInterface } from '../services/listPokemons';
+import { useNavigate } from 'react-router';
 
 
 interface HomeProps {
@@ -9,6 +10,7 @@ interface HomeProps {
 
 const Home: React.FC<HomeProps> = () => {
     const [pokemons, setPokemons] = React.useState<PokemonInterface[]>([]);
+    let navigate = useNavigate();
 
     React.useEffect(() => {
         listPokemons()
@@ -31,7 +33,9 @@ const Home: React.FC<HomeProps> = () => {
 
             <div className="container-cards">
                 {pokemons.map((pokemon) => (
-                    <div className='card-pokemon' onClick={()=> alert("aqui mariana " + pokemon.id + " " + pokemon.name)}>
+                    <div className='card-pokemon' onClick={()=> { 
+                        navigate("/details");
+                    }}>
                         <h3>{pokemon.name}</h3>
                         <img src={pokemon.sprites.front_default} alt={pokemon.name} />
                     </div>

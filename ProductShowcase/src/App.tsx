@@ -1,3 +1,4 @@
+import { DetailsPokemon } from './pages/DetailsPokemon';
 import Home from './pages/Home'
 import "./styles.css"
 import { createBrowserRouter } from "react-router";
@@ -11,7 +12,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/details",
-    element: <div>Details Page</div>,
+    element: <DetailsPokemon />,
   }
 ]);
 
