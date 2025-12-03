@@ -9,12 +9,12 @@ export interface PokemonInterface {
     };
 }
 
-export interface getPokemonInterface {
+export interface GetPokemonInterface {
     name: string;
     url: string;
 }
 
-export async function listPokemons(selectedPokemon?:getPokemonInterface): Promise<PokemonInterface> {
+export async function listPokemons(selectedPokemon:GetPokemonInterface): Promise<PokemonInterface> {
     const pokeapi = `https://pokeapi.co/api/v2/pokemon/${selectedPokemon?.name}`;
     const response = axios.get<PokemonInterface>(pokeapi);
     return (await response).data;

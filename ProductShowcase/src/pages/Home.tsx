@@ -1,49 +1,42 @@
 import axios from 'axios';
 import React from 'react';
-import { listPokemons, type PokemonInterface, type PokemonData,  } from '../services/listPokemons';
+import { listPokemons, type PokemonInterface } from '../services/listPokemons';
+
 
 interface HomeProps {
 
 }
 
 const Home: React.FC<HomeProps> = () => {
-    const [pokemons, setPokemons] = React.useState<PokemonData[]>([]);
-    const [selectedPokemon, setSelectedPokemon] = React.useState<PokemonInterface | null>();
+    const [pokemons, setPokemons] = React.useState<PokemonInterface[]>([]);
 
-    console.log(pokemons);
-
-    
     React.useEffect(() => {
         listPokemons()
-            .then(response => {
-                setPokemons(response.results);
+            .then(async response => {
+                const list = response.results.map(async pokemon => {
+                    const resp = await axios.get<PokemonInterface>(pokemon.url);
+                    return resp.data;
+                });
+                const results = await Promise.all(list);
+                setPokemons(results);
             })
             .catch(error => {
                 console.error('Error fetching Pokemon list:', error);
             });
     }, []);
 
-    function handleSelectPokemon(pokemon: PokemonData) {
-        axios.get<PokemonInterface>(pokemon.url)
-            .then(response => {
-                setSelectedPokemon(response.data);
-            })
-            .catch(error => {
-                console.error('Error fetching Pokemon details:', error);
-            });
-    }
-
     return (
         <div>
             <h1>Pokedex</h1>
 
-            Pokemons:
-            {pokemons.map((pokemon) => (
-                <button key={pokemon.name} onClick={() => handleSelectPokemon(pokemon)}>
-                    {pokemon.name}
-                </button>
-            ))}
-            <h2>Selected Pokemon: {selectedPokemon? JSON.stringify(selectedPokemon) : "Nenhum pokemon encontrado"} </h2>
+            <div className="container-cards">
+                {pokemons.map((pokemon) => (
+                    <div className='card-pokemon' onClick={()=> alert("aqui mariana " + pokemon.id + " " + pokemon.name)}>
+                        <h3>{pokemon.name}</h3>
+                        <img src={pokemon.sprites.front_default} alt={pokemon.name} />
+                    </div>
+                ))}
+            </div>
 
         </div>
     );

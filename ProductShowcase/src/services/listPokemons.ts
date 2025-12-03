@@ -19,7 +19,7 @@ export interface PokemonInterface {
 }
 
 export async function listPokemons(): Promise<ResponsePokemonData> {
-    const pokeapi =`https://pokeapi.co/api/v2/pokemon?limit=151`;
+    const pokeapi =`https://pokeapi.co/api/v2/pokemon?limit=10`;
     const response = axios.get<ResponsePokemonData>(pokeapi);
     return (await response).data;
 }
